@@ -371,7 +371,7 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
   const a = b.dataset.act, d = S.draft;
   if (a === 'tab') go(b.dataset.tab);
-  else if (a === 'open') openMatch(b.dataset.id);
+    else if (a === 'open') openMatch(Number(b.dataset.id));
   else if (a === 'mode') { S.mode = S.mode === 'login' ? 'signup' : 'login'; S.err = ''; render(); }
   else if (a === 'auth') doAuth();
   else if (a === 'logout') { await sb.auth.signOut(); S.uid = null; S.user = ''; S.draft = null; S.err = ''; S.mode = 'login'; render(); }
